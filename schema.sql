@@ -1,0 +1,20 @@
+CREATE TABLE VENDEDORES_ECOM (
+    id_vendedor INT PRIMARY KEY,
+    nome_vendedor VARCHAR(100)
+);
+
+CREATE TABLE PEDIDOS_ECOM (
+    id_pedido INT PRIMARY KEY,
+    id_vendedor INT,
+    valor_bruto DECIMAL(10,2),
+    desconto DECIMAL(10,2),     
+    status_pedido VARCHAR(20)   
+);
+
+INSERT INTO VENDEDORES_ECOM VALUES (1, 'Isabela Piazza');
+INSERT INTO VENDEDORES_ECOM VALUES (2, 'Rodrigo Melo');
+
+INSERT INTO PEDIDOS_ECOM VALUES (10, 1, 1500.00, 100.00, 'Concluído'); 
+INSERT INTO PEDIDOS_ECOM VALUES (11, 1, 800.00, NULL, 'Concluído');    
+INSERT INTO PEDIDOS_ECOM VALUES (12, 2, 1600.00, NULL, 'Concluído');   
+INSERT INTO PEDIDOS_ECOM VALUES (13, 2, 900.00, 50.00, 'Cancelado');   
